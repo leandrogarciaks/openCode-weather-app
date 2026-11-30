@@ -1,3 +1,4 @@
+import { paint } from "./colors.ts";
 import type { City, TemperatureUnit } from "./types.ts";
 
 const LINE = "═".repeat(42);
@@ -15,17 +16,18 @@ export function cityLabel(city: City): string {
 }
 
 export function printMenu(cityCount: number, unit: TemperatureUnit): void {
-  console.log(LINE);
-  console.log("         WEATHER CLI");
-  console.log(LINE);
-  console.log("  1. Clima de ciudad default");
-  console.log(`  2. Clima de todas las ciudades (${cityCount})`);
-  console.log("  3. Buscar y agregar ciudad");
-  console.log("  4. Eliminar ciudad");
-  console.log("  5. Establecer ciudad default");
-  console.log(`  8. Ajustes (${unitLabel(unit)})`);
-  console.log("  9. Salir");
-  console.log(LINE);
+  const line = (text: string): void => console.log(paint(text, "cyan"));
+  line(LINE);
+  line("         WEATHER CLI");
+  line(LINE);
+  line("  1. Clima de ciudad default");
+  line(`  2. Clima de todas las ciudades (${cityCount})`);
+  line("  3. Buscar y agregar ciudad");
+  line("  4. Eliminar ciudad");
+  line("  5. Establecer ciudad default");
+  line(`  8. Ajustes (${unitLabel(unit)})`);
+  line("  9. Salir");
+  line(LINE);
 }
 
 export function printCities(cities: City[]): void {
@@ -35,15 +37,16 @@ export function printCities(cities: City[]): void {
 }
 
 export function printWeather(city: City, temperature: number, unit: TemperatureUnit): void {
-  console.log(`  ${cityLabel(city)}: ${formatTemperature(temperature, unit)}`);
+  const value = paint(formatTemperature(temperature, unit), "yellow");
+  console.log(`  ${cityLabel(city)}: ${value}`);
 }
 
 export function printInfo(message: string): void {
-  console.log(`  ${message}`);
+  console.log(paint(`  ${message}`, "green"));
 }
 
 export function printError(message: string): void {
-  console.log(`  ✗ ${message}`);
+  console.log(paint(`  ✗ ${message}`, "red"));
 }
 
 export function readInput(message: string): string | null {
