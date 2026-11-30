@@ -1,7 +1,8 @@
 import { mkdir } from "node:fs/promises";
 import { dirname } from "node:path";
-import { DATA_FILE } from "./config.ts";
-import type { AppData, City, TemperatureUnit } from "./types.ts";
+import { DATA_FILE } from "../utils/constants.ts";
+import type { AppData, TemperatureUnit } from "../types/AppData.ts";
+import type { City } from "../types/City.ts";
 
 export function defaultData(): AppData {
   return { cities: [], defaultCityId: null, settings: { unit: "celsius" } };
@@ -27,7 +28,7 @@ function isTemperatureUnit(value: unknown): value is TemperatureUnit {
   return value === "celsius" || value === "fahrenheit";
 }
 
-function isAppData(value: unknown): value is AppData {
+export function isAppData(value: unknown): value is AppData {
   if (!isRecord(value)) return false;
   if (!Array.isArray(value.cities) || !value.cities.every(isCity)) return false;
   if (value.defaultCityId !== null && typeof value.defaultCityId !== "number") return false;

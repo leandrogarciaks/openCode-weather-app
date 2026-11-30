@@ -1,5 +1,5 @@
-import { FORECAST_URL, GEOCODING_URL, SEARCH_COUNT } from "./config.ts";
-import type { City, TemperatureUnit } from "./types.ts";
+import { GEOCODING_URL, SEARCH_COUNT } from "../utils/constants.ts";
+import type { City } from "../types/City.ts";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
@@ -38,29 +38,4 @@ export async function searchCities(name: string): Promise<City[]> {
   const json: unknown = await response.json();
   if (!isRecord(json) || !Array.isArray(json.results)) return [];
   return json.results.map(toCity).filter((city): city is City => city !== null);
-}
-
-export async function getCurrentTemperature(
-  city: City,
-  unit: TemperatureUnit,
-): Promise<number> {
-  const url = new URL(FORECAST_URL);
-  url.searchParams.set("latitude", String(city.latitude));
-  url.searchParams.set("longitude", String(city.longitude));
-  url.searchParams.set("current", "temperature_2m");
-  url.searchParams.set("temperature_unit", unit === "fahrenheit" ? "fahrenheit" : "celsius");
-
-  const response = await fetch(url);
-  if (!response.ok) {
-    throw new Error(`Error al consultar el clima (HTTP ${response.status}).`);
-  }
-
-  const json: unknown = await response.json();
-  if (!isRecord(json) || !isRecord(json.current)) {
-    throw new Error("La respuesta del clima no tiene el formato esperado.");
-  }
-  if (typeof json.current.temperature_2m !== "number") {
-    throw new Error("La respuesta del clima no incluye la temperatura.");
-  }
-  return json.current.temperature_2m;
 }

@@ -54,7 +54,7 @@ bun install
 bun start
 ```
 
-También se puede ejecutar directamente con `bun index.ts`. El estado (ciudades,
+También se puede ejecutar directamente con `bun src/index.ts`. El estado (ciudades,
 ciudad default y unidad de temperatura) se guarda en `~/.weather-cli/data.json`.
 
 ## Compilación
