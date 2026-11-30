@@ -46,3 +46,32 @@ Esta es la apariencia que deseamos crear
 ════════════════════════════════════════
   Selecciona una opción: 5
 ```
+
+## Uso
+
+```bash
+bun install
+bun start
+```
+
+También se puede ejecutar directamente con `bun index.ts`. El estado (ciudades,
+ciudad default y unidad de temperatura) se guarda en `~/.weather-cli/data.json`.
+
+## Compilación
+
+```bash
+bun run build
+```
+
+Genera el binario `./weather`, ejecutable directamente:
+
+```bash
+./weather
+```
+
+## Comandos de verificación
+
+```bash
+bun run typecheck
+bun test
+```

@@ -1,10 +1,13 @@
 # dependencies (bun install)
 node_modules
 
+weather
+
 # output
 out
 dist
 *.tgz
+weather
 
 # code coverage
 coverage
