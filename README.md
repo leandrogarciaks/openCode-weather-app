@@ -63,19 +63,23 @@ ciudad default y unidad de temperatura) se guarda en `~/.weather-cli/data.json`.
 bun run build
 ```
 
-Ejecuta primero los tests y el typecheck; si algo falla, **no se compila**. Genera el binario `./weather`, ejecutable directamente:
+Ejecuta primero los tests; si fallan, **no se compila**. Genera el binario `./weather`, ejecutable directamente:
 
 ```bash
 ./weather
 ```
 
-Para compilar sin verificaciones: `bun run build:binary`.
-
 ## Comandos de verificación
 
 ```bash
-bun run typecheck
-bun run test
+bun check
+bun test
 ```
 
 Todos los tests están en `tests/`. Se ejecutan directamente con `bun test` (sin flags ni mocks globales).
+
+## Releases
+
+El workflow [`.github/workflows/release.yml`](.github/workflows/release.yml) crea el tag `v<version>` y un GitHub Release cuando se hace push a `main` con cambios en `package.json` (o manualmente desde Actions). La versión se lee del campo `version` de `package.json` (actualmente `1.0.0`).
+
+El release incluye binarios para Linux x64, macOS x64, macOS arm64 y Windows x64. Se compilan en un runner Ubuntu: `bun run build` genera el binario Linux y los demás usan `bun build --compile --target=...`. Si el tag ya existe, el workflow se omite sin fallar.

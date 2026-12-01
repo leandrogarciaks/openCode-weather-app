@@ -23,11 +23,16 @@ Code map (layered `src/`):
 - **Bun, not Node/npm.** `bun-instructions.md` is Bun reference material:
   - Run: `bun start` or `bun src/index.ts` (`bun run dev` uses `--watch`)
   - Install: `bun install`
-  - Typecheck: `bun run typecheck` (script = `bun check`; `bun check <file>` for one file)
+  - Typecheck: `bun check` (`bun check <file>` for one file); there is no `typecheck` script.
   - Test: `bun test` (o `bun run test`). All tests live in `tests/**/*.test.ts`. Avoid `mock.module`: in Bun 1.4.5 its registrations leak into other test files. Use the optional injected dependencies of the actions (`save`) and storage (`filePath`), plus the `fetch`/`prompt` stubs in `tests/helpers/`.
-  - Build: `bun run build` → `bun run test && bun run typecheck && bun run build:binary`; it never compiles if tests or typecheck fail. `bun run build:binary` only runs `bun build --compile --outfile weather src/index.ts` and produces `./weather`.
-- No linter, formatter, or CI config — don't invent one unless asked.
+  - Build: `bun run build` → `bun test && bun build --compile src/index.ts --outfile weather`; it never compiles if tests fail. Produces `./weather`.
+- No linter or formatter config — don't invent one unless asked.
 - Bun auto-loads `.env`; never add dotenv.
+
+## Release (GitHub Actions)
+
+- `.github/workflows/release.yml`: on push to `main` touching `package.json` (or manual `workflow_dispatch`), reads `version` from `package.json` with `bun -p` and creates tag `v<version>` + GitHub Release pointing at the triggering commit. Skips silently if the tag already exists.
+- Runs on `ubuntu-latest` with Bun pinned to 1.4.5 and `permissions: contents: write`. `bun run build` produces the Linux x64 binary; the other assets use the same `bun build --compile` with `--target`: `weather-linux-x64`, `weather-macos-x64`, `weather-macos-arm64`, `weather-windows-x64.exe`.
 
 ## TypeScript
 

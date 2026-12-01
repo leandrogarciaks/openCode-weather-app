@@ -31,7 +31,6 @@ test("addCity termina limpiamente si se cierra la entrada", async () => {
   expect(lines).toEqual([]);
   expect(data.cities).toEqual([]);
   expect(save).not.toHaveBeenCalled();
-  expect(true).toBe(false);
 });
 
 test("addCity exige un nombre no vacío", async () => {
