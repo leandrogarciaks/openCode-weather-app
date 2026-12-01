@@ -1,5 +1,5 @@
 import { afterEach, expect, test } from "bun:test";
-import { paint } from "./colors.ts";
+import { paint } from "../../src/utils/colors.ts";
 
 const originalForce = process.env.FORCE_COLOR;
 const originalNoColor = process.env.NO_COLOR;

@@ -4,10 +4,10 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "start": "bun src/index.ts",
-    "typecheck": "bun check",
     "test": "bun test",
-    "build": "bun build --compile --outfile weather src/index.ts",
+    "test:watch": "bun test --watch",
+    "build": "bun test && bun build --compile src/index.ts --outfile weather",
+    "start": "bun run src/index.ts",
     "dev": "bun run src/index.ts --watch"
   },
   "devDependencies": {

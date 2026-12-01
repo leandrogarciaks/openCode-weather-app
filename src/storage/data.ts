@@ -36,8 +36,8 @@ export function isAppData(value: unknown): value is AppData {
   return true;
 }
 
-export async function loadData(): Promise<AppData> {
-  const file = Bun.file(DATA_FILE);
+export async function loadData(filePath: string = DATA_FILE): Promise<AppData> {
+  const file = Bun.file(filePath);
   if (!(await file.exists())) return defaultData();
 
   try {
@@ -56,7 +56,7 @@ export async function loadData(): Promise<AppData> {
   }
 }
 
-export async function saveData(data: AppData): Promise<void> {
-  await mkdir(dirname(DATA_FILE), { recursive: true });
-  await Bun.write(DATA_FILE, JSON.stringify(data, null, 2));
+export async function saveData(data: AppData, filePath: string = DATA_FILE): Promise<void> {
+  await mkdir(dirname(filePath), { recursive: true });
+  await Bun.write(filePath, JSON.stringify(data, null, 2));
 }

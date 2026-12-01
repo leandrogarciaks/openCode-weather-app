@@ -5,7 +5,10 @@ import { listCities } from "./listCities.ts";
 import { persist } from "./persist.ts";
 import type { AppData } from "../types/AppData.ts";
 
-export async function setDefaultCity(data: AppData): Promise<void> {
+export async function setDefaultCity(
+  data: AppData,
+  save: (data: AppData) => Promise<void> = persist,
+): Promise<void> {
   if (data.cities.length === 0) {
     printInfo("Primero agrega una ciudad con la opción 3.");
     return;
@@ -22,6 +25,6 @@ export async function setDefaultCity(data: AppData): Promise<void> {
   }
 
   updateDefaultCity(data, selected.id);
-  await persist(data);
+  await save(data);
   printInfo(`Ciudad default: ${selected.name}.`);
 }

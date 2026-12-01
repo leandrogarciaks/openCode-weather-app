@@ -4,8 +4,11 @@ import { unitLabel } from "../utils/format.ts";
 import { persist } from "./persist.ts";
 import type { AppData } from "../types/AppData.ts";
 
-export async function toggleUnit(data: AppData): Promise<void> {
+export async function toggleUnit(
+  data: AppData,
+  save: (data: AppData) => Promise<void> = persist,
+): Promise<void> {
   const unit = toggleUnitSetting(data);
-  await persist(data);
+  await save(data);
   printInfo(`Unidad de temperatura: ${unitLabel(unit)}.`);
 }

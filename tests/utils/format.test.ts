@@ -1,15 +1,6 @@
 import { expect, test } from "bun:test";
-import { cityLabel, errorMessage, formatTemperature, unitLabel } from "./format.ts";
-import type { City } from "../types/City.ts";
-
-const ottawa: City = {
-  id: 6094817,
-  name: "Ottawa",
-  country: "Canadá",
-  admin1: "Ontario",
-  latitude: 45.41117,
-  longitude: -75.69812,
-};
+import { cityLabel, errorMessage, formatTemperature, unitLabel } from "../../src/utils/format.ts";
+import { ottawa } from "../helpers/fixtures.ts";
 
 test("unitLabel devuelve el símbolo correcto", () => {
   expect(unitLabel("celsius")).toBe("°C");

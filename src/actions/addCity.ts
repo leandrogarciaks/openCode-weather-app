@@ -8,7 +8,10 @@ import { persist } from "./persist.ts";
 import type { AppData } from "../types/AppData.ts";
 import type { City } from "../types/City.ts";
 
-export async function addCity(data: AppData): Promise<void> {
+export async function addCity(
+  data: AppData,
+  save: (data: AppData) => Promise<void> = persist,
+): Promise<void> {
   const name = readInput("  Nombre de la ciudad: ");
   if (name === null) return;
   if (name.length === 0) {
@@ -45,6 +48,6 @@ export async function addCity(data: AppData): Promise<void> {
   }
 
   storeCity(data, selected);
-  await persist(data);
+  await save(data);
   printInfo("Ciudad agregada correctamente.");
 }

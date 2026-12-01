@@ -63,15 +63,19 @@ ciudad default y unidad de temperatura) se guarda en `~/.weather-cli/data.json`.
 bun run build
 ```
 
-Genera el binario `./weather`, ejecutable directamente:
+Ejecuta primero los tests y el typecheck; si algo falla, **no se compila**. Genera el binario `./weather`, ejecutable directamente:
 
 ```bash
 ./weather
 ```
 
+Para compilar sin verificaciones: `bun run build:binary`.
+
 ## Comandos de verificación
 
 ```bash
 bun run typecheck
-bun test
+bun run test
 ```
+
+Todos los tests están en `tests/`. Se ejecutan directamente con `bun test` (sin flags ni mocks globales).
